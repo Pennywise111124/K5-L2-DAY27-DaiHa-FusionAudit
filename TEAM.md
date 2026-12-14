@@ -22,9 +22,9 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-- Xe đỗ track: ...
-- Xe chạy track: ...
-- Nhân chứng đang bất đồng (nếu có): ...
+- Xe đỗ track 4 (L 4,35 · W 1,80 · H 1,46 m): ở Top/Side/Front, điểm LiDAR nằm trên bề mặt cuboid, chỉ lệch ra ngoài vài cm ở mép; trên ảnh cam01/cam03/cam05, viền chiếu ôm khít khối xe. Ba nhân chứng khớp.
+- Xe chạy track 7 (L 4,78 · W 1,88 · H 1,47 m): điểm LiDAR nằm trên bề mặt cuboid; viền chiếu ôm khít khối xe trên cả 3 camera. Ba nhân chứng khớp.
+- Nhân chứng đang bất đồng (nếu có): ở frame 0 chưa thấy bất đồng. Bảng số liệu (T2) sẽ cho biết camera nào bắt đầu lệch theo thời gian; nhóm chỉ mở ảnh ở chỗ số liệu chỉ tới.
 
 ## Cá nhân
 
