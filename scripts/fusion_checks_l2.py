@@ -204,6 +204,36 @@ def no_support(ctx):
     return out
 
 
+@rule("floating")
+def floating(ctx):
+    """Nhánh B: đáy cuboid cách mặt đất ước lượng (trung vị đáy mọi box trong frame) quá floating_m."""
+    th, out = ctx["th"], []
+    ground = {f["frame"]: np.median([o["z"] - o["h"] / 2 for o in f["objects"]]) for f in ctx["labels"]}
+    for tid, rows in ctx["tracks"].items():
+        bad = [r["frame"] for r in rows if abs((r["z"] - r["h"] / 2) - ground[r["frame"]]) > th.get("floating_m", 0.3)]
+        for start, end in runs(bad, 2):
+            out.append(flag(ctx, "label", "floating", f"bottom off ground > {th.get('floating_m', 0.3)} m", "", tid, start, end))
+    return out
+
+
+@rule("points_drop")
+def points_drop(ctx):
+    """Nhánh B: số điểm LiDAR trong box rơi dưới points_drop_ratio × trung vị của chính track đó."""
+    th, out, clouds = ctx["th"], [], {}
+    for tid, rows in ctx["tracks"].items():
+        counts = {}
+        for row in rows:
+            if row["frame"] not in clouds:
+                clouds[row["frame"]] = read_pcd_xyz(ctx["dir"] / f"lidar/{row['frame']:06d}.pcd")
+            cloud = clouds[row["frame"]]
+            counts[row["frame"]] = points_in_box(cloud[cloud[:, 2] > row["z"] - row["h"] / 2 + 0.2], row)
+        ref = np.median(list(counts.values()))
+        bad = [f for f, n in counts.items() if ref > 0 and n < th.get("points_drop_ratio", 0.3) * ref]
+        for start, end in runs(bad, 2):
+            out.append(flag(ctx, "support", "points_drop", f"< {th.get('points_drop_ratio', 0.3):.0%} of median {ref:.0f}", "", tid, start, end))
+    return out
+
+
 def rule_template(ctx):
     """Copy me (branch B). Rename, add @rule("your_name") above, add the name to rules_on.
 
