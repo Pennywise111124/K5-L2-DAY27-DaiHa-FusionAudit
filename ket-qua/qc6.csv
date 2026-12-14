@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Track 3 frame 10-19: dua l ve 4,35 m (dang 5,44 m, +25%); chay lai size_drift = 0 co"
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Hieu chinh lai extrinsic cam03 tu frame 8 (1,10 deg, xe do 19 px / xe chay 21 px); calib_step < 0,5 deg tren frame 8-19"
+sequence_01,cam05,,khong,0,0,,Release,
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,1,0,LBL,Rework,"Track 2 frame 6-9 lat yaw 180 deg: sua yaw ve -180 deg; chay lai yaw_flip = 0 co"
+sequence_03,cam03,,khong,0,0,,Release,
+sequence_03,cam05,,co,2,0,SNS,Rework,"Dong bo lai timestamp cam05 (xe chay - xe do 9,7 px frame 0-9): moving_only < 6 px tren 20 frame; rieng track 4/6 frame 12-19 doi ID (LBL, 84 m/s): tra ID, chay lai implied_speed = 0 co"
+sequence_04,cam01,,khong,2,0,LBL,Rework,"Track 5: sua l ve 3-6 m (dang 9,50 m ca 20 frame); xoa track 90 frame 4-11 (0 diem LiDAR); chay lai size_plausible va no_support = 0 co"
+sequence_04,cam03,,khong,0,0,,Release,
+sequence_04,cam05,,khong,0,0,,Release,
+sequence_05,cam01,,chua_kiem,,,,Hold,"Dien sau khi chay flags_holdout.csv mot lan sau tag lock-d27 va xem co bang quy du phong"
+sequence_05,cam03,,chua_kiem,,,,Hold,"Dien sau khi chay flags_holdout.csv mot lan sau tag lock-d27 va xem co bang quy du phong"
+sequence_05,cam05,,chua_kiem,,,,Hold,"Dien sau khi chay flags_holdout.csv mot lan sau tag lock-d27 va xem co bang quy du phong"
