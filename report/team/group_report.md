@@ -8,7 +8,7 @@
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định
 
-- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`. Mỗi ngưỡng đặt ở khoảng trống giữa phân bố sạch và giá trị bất thường của 40 track trên seq 01–04. Ví dụ `v_max_car_ms: 30`: track thật nhanh nhất 14,1 m/s, bước nhảy đổi ID 84 m/s.
+- Bảng ngưỡng đã khóa tại tag `lock-d27`: xem `ket-qua/thresholds.yaml`. Mỗi ngưỡng đặt ở khoảng trống giữa phân bố sạch và giá trị bất thường của 41 track trên seq 01–04 (40 track thật cộng box ma track 90). Ví dụ `v_max_car_ms: 30`: track thật nhanh nhất 14,1 m/s, bước nhảy đổi ID 84 m/s.
 - Bảng đúng/sai bộ kiểm tra và tách calibration vs đồng bộ: xem `ket-qua/check_report.md`. Seq 01–04 cho 8 cờ (2 / 0 / 4 / 2), nhóm xem cả 8: precision **8/8**. Mẫu nhỏ nên con số này chỉ cho biết chưa gặp cờ sai.
 - Seq02 sạch: 0 cờ, độ lệch tối đa 0,25°. Hai lượt kiểm tra trên seq02 (xe đỗ 2 px, xe chạy 6 px) đều khớp, nên ngưỡng không quá chặt.
 - Calibration vs đồng bộ: seq01 cam03 từ frame 8 có xe đỗ track 2 lệch ~16 px và xe chạy track 7 lệch ~24 px, cùng chiều → calibration. Seq03 cam05 có xe đỗ track 5 lệch ~1 px, xe chạy track 7 lệch ~18 px, cùng xe 7 trên cam01 lệch ~2 px → đồng bộ.
