@@ -9,3 +9,4 @@
 - Phút 80: commit `ket-qua/thresholds.yaml` cùng các tệp T1–T3, gắn tag `lock-d27`, push nhánh và tag. `sequence_05` chạy đúng một lần với ngưỡng đã khóa.
 - AI chỉ dùng khi coach cho phép và chỉ trên số liệu/mã nguồn, không đưa ảnh vào. Ghi rõ cách nhóm kiểm lại gợi ý.
 - Giữ đúng tên tệp nộp. Khai báo đủ Họ tên và MSSV trong `TEAM.md` và `report/team/<MSSV>_<HoTen>.md`; có thể dùng bí danh (`P1`…`P5`) trong cột `reviewer` của `audit_log.csv`.
+- Sử dụng AI dều được
